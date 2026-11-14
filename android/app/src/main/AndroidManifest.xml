@@ -97,6 +97,26 @@
                 android:resource="@xml/market_widget_info" />
         </receiver>
 
+        <!-- Wallet Widget: balance, latest payment, receive QR -->
+        <receiver android:name=".WalletWidget" android:exported="true" android:label="@string/wallet_widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wallet_widget_info" />
+        </receiver>
+
+        <!-- Quick Settings tile -->
+        <service
+            android:name=".WalletTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_wallet"
+            android:label="@string/wallet_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- Market Widget Configuration Activity -->
         <activity
             android:name=".MarketWidgetConfigureActivity"

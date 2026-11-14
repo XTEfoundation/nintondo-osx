@@ -43,6 +43,11 @@ interface SettingsModuleInterface {
    * This opens the app's settings screen
    */
   openSettings(): Promise<boolean>;
+
+  /**
+   * Refresh the home-screen wallet widgets (Android only)
+   */
+  reloadWalletWidgets?(): Promise<boolean>;
 }
 
 // Only available on Android

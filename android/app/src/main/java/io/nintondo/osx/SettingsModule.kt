@@ -210,4 +210,18 @@ class SettingsModule(reactContext: ReactApplicationContext) : ReactContextBaseJa
             promise.reject("ERROR", e.message)
         }
     }
+
+    /**
+     * Refresh home-screen wallet widgets after the app wrote new widget data
+     */
+    @ReactMethod
+    fun reloadWalletWidgets(promise: Promise) {
+        try {
+            WalletWidget.updateAll(reactApplicationContext)
+            promise.resolve(true)
+        } catch (e: Exception) {
+            Log.e(TAG, "Error reloading wallet widgets", e)
+            promise.reject("ERROR", e.message)
+        }
+    }
 }
