@@ -7,6 +7,7 @@ import PushNotification, { ReceivedNotification } from 'react-native-push-notifi
 import loc from '../loc';
 import { groundControlUri } from './constants';
 import { fetch } from '../util/fetch';
+import SettingsModule from './SettingsModule';
 
 const PUSH_TOKEN = 'PUSH_TOKEN';
 const GROUNDCONTROL_BASE_URI = 'GROUNDCONTROL_BASE_URI';
@@ -388,6 +389,14 @@ export const configureNotifications = async (onProcessNotifications?: () => void
           return resolve(true);
         }
 
+        if (Platform.OS === 'android') {
+          const firebaseReady = await SettingsModule?.isFirebaseInitialized?.().catch(() => false);
+          if (!firebaseReady) {
+            console.debug('configureNotifications: Firebase not initialized on Android, skipping push registration');
+            return resolve(false);
+          }
+        }
+
         PushNotification.configure({
           onRegister: handleRegistration,
           onNotification: handleNotification,
@@ -651,7 +660,11 @@ export const initializeNotifications = async (onProcessNotifications?: () => voi
     baseURI = baseUriStored || groundControlUri;
     console.debug('Base URI set to:', baseURI);
 
-    setApplicationIconBadgeNumber(0);
+    try {
+      setApplicationIconBadgeNumber(0);
+    } catch (e) {
+      console.debug('setApplicationIconBadgeNumber failed:', e);
+    }
 
     // Only check permissions, never request
     currentPermissionStatus = await checkNotificationPermissionStatus();

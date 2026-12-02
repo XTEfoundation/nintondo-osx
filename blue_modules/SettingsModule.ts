@@ -48,6 +48,11 @@ interface SettingsModuleInterface {
    * Refresh the home-screen wallet widgets (Android only)
    */
   reloadWalletWidgets?(): Promise<boolean>;
+
+  /**
+   * Returns true if Firebase is initialized on Android (false when built without google-services.json)
+   */
+  isFirebaseInitialized?(): Promise<boolean>;
 }
 
 // Only available on Android

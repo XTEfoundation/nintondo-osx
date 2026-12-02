@@ -224,4 +224,20 @@ class SettingsModule(reactContext: ReactApplicationContext) : ReactContextBaseJa
             promise.reject("ERROR", e.message)
         }
     }
+
+    /**
+     * Check whether FirebaseApp has been initialized (false when google-services.json is absent)
+     */
+    @ReactMethod
+    fun isFirebaseInitialized(promise: Promise) {
+        try {
+            val clazz = Class.forName("com.google.firebase.FirebaseApp")
+            val getApps = clazz.getMethod("getApps", Context::class.java)
+            val apps = getApps.invoke(null, reactApplicationContext) as? List<*>
+            promise.resolve(!apps.isNullOrEmpty())
+        } catch (e: Exception) {
+            Log.d(TAG, "FirebaseApp not initialized: ${e.message}")
+            promise.resolve(false)
+        }
+    }
 }
