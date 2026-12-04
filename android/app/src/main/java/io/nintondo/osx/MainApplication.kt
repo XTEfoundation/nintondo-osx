@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.util.Log
+import androidx.core.content.ContextCompat
 import com.bugsnag.android.Bugsnag
 import com.facebook.react.PackageList
 import com.facebook.react.ReactApplication
@@ -97,7 +98,12 @@ class MainApplication : Application(), ReactApplication {
         sharedPref.registerOnSharedPreferenceChangeListener(preferenceChangeListener)
         
         // Register the theme change receiver
-        registerReceiver(themeChangeReceiver, IntentFilter(Intent.ACTION_CONFIGURATION_CHANGED))
+        ContextCompat.registerReceiver(
+            this,
+            themeChangeReceiver,
+            IntentFilter(Intent.ACTION_CONFIGURATION_CHANGED),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
         
         val sharedI18nUtilInstance = I18nUtil.getInstance()
         sharedI18nUtilInstance.allowRTL(applicationContext, true)
@@ -126,7 +132,11 @@ class MainApplication : Application(), ReactApplication {
     private fun initializeBugsnag() {
         val isDoNotTrackEnabled = sharedPref.getString("donottrack", "0")
         if (isDoNotTrackEnabled != "1") {
-            Bugsnag.start(this)
+            try {
+                Bugsnag.start(this)
+            } catch (e: Exception) {
+                Log.e("MainApplication", "Error starting Bugsnag", e)
+            }
         }
     }
 
