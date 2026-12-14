@@ -33,4 +33,12 @@
     <string name="cache_cleared_title">Cache Cleared</string>
     <string name="cache_cleared_message">The document, cache, and temp directories have been cleared.</string>
     <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="wallet_widget_name">Nintondo Wallet</string>
+    <string name="wallet_widget_description">Balance, latest payment and receive QR code</string>
+    <string name="wallet_widget_open_app">Open the app to show your wallet</string>
+    <string name="wallet_widget_pending">Incoming payment pending</string>
+    <string name="wallet_widget_no_payments">No payments yet</string>
+    <string name="wallet_widget_latest">Latest payment %1$s</string>
+    <string name="wallet_widget_qr">Receive address QR code</string>
+    <string name="wallet_tile_label">Nintondo Wallet</string>
 </resources>
